@@ -1,44 +1,34 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
         System.out.println("====================================");
-        System.out.println("UC4 - Maintain Ordered Train Consist");
+        System.out.println("UC5 - Preserve Insertion Order of Bogies");
         System.out.println("====================================\n");
 
-        // Create LinkedList for train consist
-        LinkedList<String> train = new LinkedList<>();
+        // Create LinkedHashSet
+        Set<String> train = new LinkedHashSet<>();
 
         // Add bogies
         train.add("Engine");
         train.add("Sleeper");
-        train.add("AC");
         train.add("Cargo");
         train.add("Guard");
 
-        System.out.println("Initial Train Consist:");
+        // Duplicate entry (ignored automatically)
+        train.add("Sleeper");
+
+        // Display final formation
+        System.out.println("Final Train Formation:");
         System.out.println(train);
 
-        // Insert Pantry Car at position 2 (index 1)
-        train.add(1, "Pantry Car");
+        // Note
+        System.out.println("\nNote:");
+        System.out.println("LinkedHashSet preserves insertion order and removes duplicates automatically.");
 
-        System.out.println("\nAfter inserting Pantry Car at position 2:");
-        System.out.println(train);
-
-        // Remove first and last bogie
-        train.removeFirst();
-        train.removeLast();
-
-        System.out.println("\nAfter removing first and last bogie:");
-        System.out.println(train);
-
-        System.out.println("\nFinal Ordered Train Consist:");
-        for (String bogie : train) {
-            System.out.println(bogie);
-        }
-
-        System.out.println("\nUC4 completed...");
+        System.out.println("\nUC5 formation setup completed...");
     }
 }
