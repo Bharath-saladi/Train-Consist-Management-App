@@ -1,41 +1,32 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App ===");
 
-        List<String> passengerBogies = new ArrayList<>();
-
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
-
-        System.out.println("\nPassenger Bogies after addition:");
-        for (String bogie : passengerBogies) {
-            System.out.println(bogie);
-        }
+        System.out.println("====================================");
+        System.out.println("UC3 - Track Unique Bogie IDs");
+        System.out.println("====================================\n");
 
 
-        passengerBogies.remove("AC Chair");
+        Set<String> bogies = new HashSet<>();
 
-        System.out.println("\nAfter removing AC Chair:");
-        for (String bogie : passengerBogies) {
-            System.out.println(bogie);
-        }
+        bogies.add("BG101");
+        bogies.add("BG102");
+        bogies.add("BG103");
+        bogies.add("BG104");
+
+        bogies.add("BG101");
+        bogies.add("BG102");
+
+        System.out.println("Bogie IDs After Insertion:");
+        System.out.println(bogies);
 
 
-        System.out.println("\nChecking if Sleeper exists:");
-        if (passengerBogies.contains("Sleeper")) {
-            System.out.println("Sleeper bogie is present.");
-        } else {
-            System.out.println("Sleeper bogie is NOT present.");
-        }
-        System.out.println("\nFinal Passenger Bogie List:");
-        for (String bogie : passengerBogies) {
-            System.out.println(bogie);
-        }
+        System.out.println("\nNote:");
+        System.out.println("Duplicates are automatically ignored by HashSet.");
 
-        // Program continues...
+        System.out.println("\nUC3 uniqueness validation completed...");
     }
 }
